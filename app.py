@@ -12,14 +12,14 @@ api_key = st.text_input("Enter your free Google Gemini API Key (Get it from Goog
 if api_key:
     genai.configure(api_key=api_key)
     
-    job_desc = st.text_area("Yahan Job Description paste karo:")
-    resume_text = st.text_area("Yahan apna current Resume text paste karo:")
+    job_desc = st.text_area(" Job Description box :")
+    resume_text = st.text_area("current Resume box :")
     
     if st.button("Optimize Resume"):
         if job_desc and resume_text:
             with st.spinner("AI is optimizing your resume..."):
                 try:
-                    model = genai.GenerativeModel('gemini-1.5-flash')
+                    model = genai.GenerativeModel('gemini-pro')
                     prompt = f"""
                     You are an expert ATS (Applicant Tracking System) optimizer and senior tech recruiter.
                     Review the following Resume against the Job Description.
